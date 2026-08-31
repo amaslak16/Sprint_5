@@ -22,9 +22,7 @@ class TestCreateListing:
 
         wait.until(ec.url_to_be("https://qa-desk.education-services.ru/"))
         click(wait, HeaderLocators.USER_AVATAR)
-        wait.until(ec.visibility_of_element_located(ListingLocators.MY_LISTINGS_TITLE))
 
-        listing_title = wait.until(
+        assert wait.until(
             ec.visibility_of_element_located(ListingLocators.listing_title(title))
-        )
-        assert listing_title.text == title
+        ).text == title
