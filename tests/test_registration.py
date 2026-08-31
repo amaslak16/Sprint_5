@@ -1,7 +1,7 @@
 from selenium.webdriver.support import expected_conditions as ec
 
 from locators import AuthLocators, HeaderLocators
-from tests.helpers import PASSWORD, click, fill, register_user, unique_email
+from helpers import PASSWORD, click, fill, register_user, unique_email
 
 
 class TestRegistration:

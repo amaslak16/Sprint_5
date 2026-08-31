@@ -1,7 +1,7 @@
 from selenium.webdriver.support import expected_conditions as ec
 
 from locators import HeaderLocators
-from tests.helpers import click, register_user
+from helpers import click, register_user
 
 
 class TestLogout:
