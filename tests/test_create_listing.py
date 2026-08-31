@@ -21,7 +21,7 @@ class TestCreateListing:
         click(wait, ListingLocators.PUBLISH_BUTTON)
 
         wait.until(ec.url_to_be("https://qa-desk.education-services.ru/"))
-        click(wait, HeaderLocators.USER_AVATAR)
+        wait.until(ec.element_to_be_clickable(HeaderLocators.USER_AVATAR)).click()
 
         assert wait.until(
             ec.visibility_of_element_located(ListingLocators.listing_title(title))

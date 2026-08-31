@@ -13,5 +13,6 @@ class TestLogin:
         login_user(wait, email, password)
 
         assert wait.until(ec.visibility_of_element_located(HeaderLocators.USER_AVATAR))
-        user_name = wait.until(ec.visibility_of_element_located(HeaderLocators.USER_NAME))
-        assert "User" in user_name.text
+        assert "User" in wait.until(
+            ec.visibility_of_element_located(HeaderLocators.USER_NAME)
+        ).text

@@ -10,8 +10,9 @@ class TestRegistration:
         register_user(wait)
 
         assert wait.until(ec.visibility_of_element_located(HeaderLocators.USER_AVATAR))
-        user_name = wait.until(ec.visibility_of_element_located(HeaderLocators.USER_NAME))
-        assert "User" in user_name.text
+        assert "User" in wait.until(
+            ec.visibility_of_element_located(HeaderLocators.USER_NAME)
+        ).text
 
     def test_registration_with_invalid_email(self, driver, wait):
         click(wait, HeaderLocators.LOGIN_AND_REGISTRATION_BUTTON)
@@ -19,8 +20,7 @@ class TestRegistration:
         fill(wait, AuthLocators.EMAIL_INPUT, "wrong-email")
         click(wait, AuthLocators.CREATE_ACCOUNT_BUTTON)
 
-        error_message = wait.until(ec.visibility_of_element_located(AuthLocators.ERROR_MESSAGE))
-        assert error_message.text == "Ошибка"
+        assert wait.until(ec.visibility_of_element_located(AuthLocators.ERROR_MESSAGE)).text == "Ошибка"
         assert len(driver.find_elements(*AuthLocators.ERROR_INPUTS)) >= 3
 
     def test_registration_existing_user(self, driver, wait):
@@ -36,6 +36,5 @@ class TestRegistration:
         fill(wait, AuthLocators.REPEAT_PASSWORD_INPUT, PASSWORD)
         click(wait, AuthLocators.CREATE_ACCOUNT_BUTTON)
 
-        error_message = wait.until(ec.visibility_of_element_located(AuthLocators.ERROR_MESSAGE))
-        assert error_message.text == "Ошибка"
+        assert wait.until(ec.visibility_of_element_located(AuthLocators.ERROR_MESSAGE)).text == "Ошибка"
         assert len(driver.find_elements(*AuthLocators.ERROR_INPUTS)) >= 3
