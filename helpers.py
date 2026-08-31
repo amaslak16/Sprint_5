@@ -1,16 +1,8 @@
-from uuid import uuid4
-
 from selenium.common import StaleElementReferenceException
 from selenium.webdriver.support import expected_conditions as ec
 
+from data import PASSWORD, unique_email
 from locators import AuthLocators, HeaderLocators, ListingLocators
-
-
-PASSWORD = "Qwerty123"
-
-
-def unique_email():
-    return f"test-user-{uuid4().hex[:10]}@example.com"
 
 
 def click(wait, locator):
